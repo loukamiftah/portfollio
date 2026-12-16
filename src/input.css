@@ -1,0 +1,40 @@
+/* ===== Séance 8 : police Poppins (Google Fonts) ===== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap");
+@import "tailwindcss";
+
+/* ===== Séance 8 : charte graphique ===== */
+@theme {
+  --color-primaire: #2563eb;
+  --font-titre: "Poppins", sans-serif;
+}
+
+/* ===== Séance 8 : utilitaire sur mesure ===== */
+@utility ombre-nette {
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+/* ===== Séance 8 : styles par défaut des titres ===== */
+@layer base {
+  h1 {
+    @apply font-titre text-3xl md:text-5xl font-bold mt-8 mb-6;
+  }
+  h2 {
+    @apply font-titre text-2xl font-bold mb-3;
+  }
+  h3 {
+    @apply font-titre text-lg font-semibold mb-2;
+  }
+}
+
+/* ===== Séance 8 : composants réutilisables ===== */
+@layer components {
+  .btn {
+    @apply inline-block bg-primaire text-white font-semibold px-4 py-2 rounded-md hover:bg-blue-700 transition-colors;
+  }
+  .badge {
+    @apply inline-block text-xs font-semibold bg-blue-100 text-blue-800 px-2 py-1 rounded-full;
+  }
+  .card {
+    @apply bg-white/5 rounded-xl border border-white/20 p-5 hover:ombre-nette transition-shadow;
+  }
+}
